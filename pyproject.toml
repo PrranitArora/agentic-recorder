@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-recorder"
+version = "0.2.0"
+description = "Background recorder of computer use: input events, active application, interface elements and screenshots, stored locally."
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10",
+    "psutil>=5",
+    "pystray>=0.19",
+    "comtypes>=1.4; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+video = ["av>=12", "numpy>=1.24", "dxcam>=0.0.5; sys_platform == 'win32'"]
+analysis = ["duckdb>=1.0"]
+describe = ["anthropic>=1.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+agentic-recorder = "agentic_recorder.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentic_recorder*"]
+
+[tool.setuptools.package-data]
+agentic_recorder = ["viewer/*"]

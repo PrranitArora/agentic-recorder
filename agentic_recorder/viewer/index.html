@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Recorder</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Agentic Recorder</h1>
+  <span id="state"></span>
+  <span class="spacer"></span>
+  <div class="row-actions" id="controls">
+    <button id="btn-pause">Pause</button>
+    <button id="btn-task-start" title="Mark the start of a task">Mark task start</button>
+    <button id="btn-task-end" title="Mark the end of a task">Mark task end</button>
+    <button id="btn-mistake" title="Mark that the last action was a mistake">Mark mistake</button>
+    <button id="btn-delete">Delete last 10 minutes</button>
+    <button id="btn-stop">Stop recorder</button>
+  </div>
+</header>
+<main>
+  <div class="card warnings" id="warnings" hidden>
+    <h2>Needs attention</h2>
+    <ul id="warning-list"></ul>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card">
+    <h2>Keys, clicks and scrolls per minute</h2>
+    <p class="sub">Last 60 minutes. An empty chart while you are using the computer means input is not being captured.</p>
+    <div class="legend" id="input-legend"></div>
+    <div class="chart" id="input-chart"></div>
+    <div class="table-wrap" id="input-table" hidden></div>
+    <p><button class="link" id="input-toggle">Show as table</button></p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Pointer movement samples per minute</h2>
+      <p class="sub">Last 60 minutes. Movement is sampled, so this is far larger than the click count.</p>
+      <div class="chart" id="move-chart"></div>
+      <div class="table-wrap" id="move-table" hidden></div>
+      <p><button class="link" id="move-toggle">Show as table</button></p>
+    </div>
+    <div class="card">
+      <h2>Active time by application</h2>
+      <p class="sub">Last 24 hours, counted in 5-second slots that contain input.</p>
+      <div class="chart" id="app-chart"></div>
+      <div class="table-wrap" id="app-table" hidden></div>
+      <p><button class="link" id="app-toggle">Show as table</button></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Sessions</h2>
+    <p class="sub">Newest first. "Check" runs the verifier; "Replay" opens the session with events drawn over the screen.</p>
+    <div class="table-wrap" style="max-height: 460px" id="sessions"></div>
+  </div>
+
+  <div class="card">
+    <h2>Events recorded by type</h2>
+    <p class="sub">Sessions started in the last 36 hours.</p>
+    <div class="table-wrap" id="types"></div>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script src="/dashboard.js"></script>
+</body>
+</html>
